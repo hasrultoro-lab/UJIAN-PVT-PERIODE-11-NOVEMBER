@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English Grammar Quest — Final English Examination | Jago Inggris</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #172554;
+      --navy-light: #1e3a8a;
+      --royal: #2563EB;
+      --royal-hover: #1d4ed8;
+      --sky: #38BDF8;
+      --sky-soft: #E0F2FE;
+      --orange: #F59E0B;
+      --orange-soft: #FEF3C7;
+      --purple: #7C3AED;
+      --purple-soft: #EDE9FE;
+      --bg: #F1F5F9;
+      --white: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 10px 30px -5px rgba(23, 37, 84, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Decorative Background */
+    .bg-decor {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background: radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
+                  radial-gradient(circle at 90% 85%, rgba(37, 99, 235, 0.12), transparent 40%),
+                  var(--bg);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px; }
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 20px; border-radius: 12px; border: none;
+      font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+      transition: all 0.2s ease; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--royal); color: var(--white); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25); }
+    .btn-primary:hover:not(:disabled) { background: var(--royal-hover); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: var(--white); }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline { background: var(--white); color: var(--navy); border: 1.5px solid var(--border); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--royal); color: var(--royal); }
+    .btn-orange { background: var(--orange); color: var(--navy); }
+    .btn-orange:hover:not(:disabled) { filter: brightness(0.95); }
+    .btn-ghost { background: transparent; color: var(--muted); }
+    .btn-ghost:hover { color: var(--navy); background: rgba(15, 23, 42, 0.04); }
+
+    /* Cards */
+    .card {
+      background: var(--white); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow); border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 28px;
+    }
+
+    /* Brand Header */
+    .brand-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--navy); color: var(--white); padding: 8px 16px;
+      border-radius: 999px; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.3px;
+    }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sky); }
+
+    /* Sticky Exam Header */
+    .exam-topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 12px 20px;
+    }
+    .exam-topbar-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 12px; font-weight: 800; font-size: 1.05rem;
+      background: var(--navy); color: var(--white); font-variant-numeric: tabular-nums;
+    }
+    .timer-warn-15 { background: #FACC15; color: #1E293B; }
+    .timer-warn-5 { background: #F97316; color: #FFFFFF; }
+    .timer-warn-1 { background: #DC2626; color: #FFFFFF; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.8; } }
+
+    /* Hero Stats */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px; margin: 24px 0;
+    }
+    .stat-box {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 16px; text-align: center;
+    }
+    .stat-box strong { display: block; font-size: 1.5rem; color: var(--navy); font-weight: 800; }
+    .stat-box span { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--navy); font-size: 0.92rem; }
+    .input, .textarea, .select {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--border);
+      font-family: inherit; font-size: 1rem; color: var(--text); background: var(--white);
+      transition: border-color 0.2s;
+    }
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none; border-color: var(--royal); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+    .textarea { min-height: 130px; resize: vertical; line-height: 1.65; }
+
+    /* Section Cards on Dashboard */
+    .sections-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px; margin-top: 20px;
+    }
+    .section-card {
+      background: var(--white); border-radius: var(--radius-lg); padding: 24px;
+      border: 1.5px solid var(--border); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .section-card:hover { transform: translateY(-3px); border-color: var(--royal); }
+    .badge {
+      display: inline-block; padding: 4px 12px; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .badge-not-started { background: #E2E8F0; color: #475569; }
+    .badge-in-progress { background: var(--orange-soft); color: #92400E; }
+    .badge-completed { background: var(--sky-soft); color: #0369A1; }
+
+    .progress-track {
+      width: 100%; height: 10px; background: #E2E8F0; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--royal), var(--sky));
+      transition: width 0.3s ease;
+    }
+
+    /* Exam Layout */
+    .exam-workspace {
+      display: grid; grid-template-columns: 1fr 280px; gap: 20px; align-items: start;
+    }
+    @media (max-width: 860px) {
+      .exam-workspace { grid-template-columns: 1fr; }
+    }
+
+    /* Multiple Choice Options */
+    .mc-options { display: grid; gap: 12px; margin-top: 20px; }
+    .mc-option {
+      display: flex; align-items: center; gap: 14px; width: 100%; text-align: left;
+      padding: 14px 18px; border-radius: 14px; border: 2px solid var(--border);
+      background: var(--white); cursor: pointer; font-family: inherit; font-size: 1rem;
+      transition: all 0.15s ease; min-height: 52px;
+    }
+    .mc-option:hover { border-color: var(--sky); background: #F8FAFC; }
+    .mc-option.selected {
+      border-color: var(--royal); background: #EFF6FF; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    .opt-letter {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; background: #F1F5F9; color: var(--navy);
+    }
+    .mc-option.selected .opt-letter { background: var(--royal); color: var(--white); }
+
+    /* Question Navigator */
+    .nav-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    .nav-num {
+      min-height: 40px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #F8FAFC; color: var(--muted); font-weight: 700; cursor: pointer;
+      font-family: inherit; position: relative;
+    }
+    .nav-num.answered { background: var(--royal); color: var(--white); border-color: var(--royal); }
+    .nav-num.flagged { background: var(--orange-soft); color: #92400E; border-color: var(--orange); }
+    .nav-num.current { outline: 3px solid var(--purple); border-color: var(--purple); }
+
+    /* Split Screen Paragraph */
+    .split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .split-grid { grid-template-columns: 1fr; } }
+
+    /* Tutor Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #F8FAFC; color: var(--navy); font-weight: 700; }
+
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 20px; }
+    .tab-btn {
+      padding: 10px 16px; border-radius: 10px; border: none; background: #F1F5F9;
+      font-family: inherit; font-weight: 700; cursor: pointer; color: var(--muted);
+    }
+    .tab-btn.active { background: var(--navy); color: var(--white); }
+
+    .alert-note {
+      background: var(--orange-soft); border-left: 4px solid var(--orange);
+      padding: 12px 16px; border-radius: 10px; font-size: 0.9rem; color: #78350F;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-decor"></div>
+
+  <!-- STICKY TOPBAR (AKTIF SAAT UJIAN) -->
+  <header id="examTopbar" class="exam-topbar hidden no-print">
+    <div class="exam-topbar-inner">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="brand-badge"><span class="brand-dot"></span> JAGO INGGRIS</span>
+        <div>
+          <div id="topbarStudentName" style="font-weight:800;font-size:0.92rem;color:var(--navy);">Student</div>
+          <div id="topbarProgressText" style="font-size:0.8rem;color:var(--muted);">Answered: 0 / 41</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span id="autosaveBadge" style="font-size:0.8rem;font-weight:700;color:var(--muted);">Saved locally</span>
+        <div id="timerDisplay" class="timer-pill" aria-live="polite">⏱ 60:00</div>
+        <button type="button" class="btn btn-outline" onclick="goToView('dashboard')">Dashboard</button>
+        <button type="button" class="btn btn-primary" onclick="openReviewPage()">Review & Submit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. WELCOME PAGE -->
+    <section id="view-welcome" class="card" style="max-width:860px;margin:30px auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <span class="brand-badge"><span class="brand-dot"></span> JAGO INGGRIS · ENGLISH LEARNING CENTER</span>
+        <button type="button" class="btn btn-outline" onclick="goToView('tutor-login')">🔐 Tutor Access</button>
+      </div>
+
+      <div style="margin-top:28px;">
+        <span style="background:var(--sky-soft);color:#0369A1;font-weight:800;padding:6px 14px;border-radius:999px;font-size:0.82rem;">
+          BASIC LEVEL · JUNIOR HIGH SCHOOL (SMP)
+        </span>
+        <h1 style="font-size:clamp(1.8rem,4vw,2.6rem);color:var(--navy);margin-top:14px;line-height:1.2;">
+          English Grammar Quest
+        </h1>
+        <p style="font-size:1.15rem;color:var(--royal);font-weight:700;margin-top:4px;">
+          Final English Examination — Grammar & Translation
+        </p>
+        <p style="color:var(--muted);margin-top:10px;max-width:650px;">
+          Show what you have learned. Stay focused and do your best! Ujian ini terdiri dari 3 bagian terpisah yang dikerjakan dalam total waktu 60 menit.
+        </p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><strong>41</strong><span>Total Questions</span></div>
+        <div class="stat-box"><strong>3</strong><span>Exam Sections</span></div>
+        <div class="stat-box"><strong>60 Min</strong><span>Time Allocation</span></div>
+        <div class="stat-box"><strong>100 Pts</strong><span>Total Score</span></div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;">
+        <button type="button" class="btn btn-primary" onclick="goToView('register')">🚀 Start Examination</button>
+        <button type="button" class="btn btn-outline" onclick="toggleQuickRules()">📋 Exam Rules</button>
+      </div>
+
+      <div id="quickRulesBox" class="hidden" style="margin-top:20px;background:#F8FAFC;padding:18px;border-radius:14px;border:1px solid var(--border);">
+        <h3 style="color:var(--navy);margin-bottom:8px;">Ketentuan Singkat Ujian</h3>
+        <ul style="padding-left:20px;color:var(--text);font-size:0.93rem;">
+          <li>Waktu pengerjaan total adalah <strong>60 menit</strong> untuk seluruh bagian.</li>
+          <li>Dilarang menggunakan kamus, Google Translate, atau bantuan AI.</li>
+          <li>Nilai dan feedback akan diberikan langsung oleh tutor setelah pemeriksaan.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. STUDENT REGISTRATION -->
+    <section id="view-register" class="card hidden" style="max-width:580px;margin:30px auto;">
+      <span class="brand-badge"><span class="brand-dot"></span> STUDENT IDENTITY</span>
+      <h2 style="margin-top:16px;color:var(--navy);">Registrasi Peserta Ujian</h2>
+      <p style="color:var(--muted);font-size:0.92rem;margin-bottom:20px;">
+        Isi data diri dengan benar sebelum membaca instruksi dan memulai timer ujian.
+      </p>
+
+      <div class="form-group">
+        <label for="regName">Full Name (Nama Lengkap)</label>
+        <input id="regName" class="input" type="text" placeholder="Contoh: Ahmad Fauzan" required />
+      </div>
+      <div class="form-group">
+        <label for="regClass">Class / Group (Kelas)</label>
+        <input id="regClass" class="input" type="text" placeholder="Contoh: Basic English - Class A" required />
+      </div>
+      <div class="form-group">
+        <label for="regCode">Student ID / Participant Code (Kode Peserta)</label>
+        <input id="regCode" class="input" type="text" placeholder="Contoh: JI-2026-01" required />
+      </div>
+      <div class="form-group" style="display:flex;gap:10px;align-items:flex-start;">
+        <input id="regAgree" type="checkbox" style="width:20px;height:20px;margin-top:3px;" />
+        <label for="regAgree" style="font-weight:500;font-size:0.9rem;color:var(--text);cursor:pointer;">
+          I am ready to take this examination and will complete it independently without dictionaries, translation apps, or AI.
+        </label>
+      </div>
+
+      <div id="regError" class="alert-note hidden" style="margin-bottom:16px;"></div>
+
+      <div style="display:flex;gap:10px;justify-content:space-between;">
+        <button type="button" class="btn btn-outline" onclick="goToView('welcome')">← Back</button>
+        <button type="button" class="btn btn-primary" onclick="proceedToInstructions()">Continue to Instructions →</button>
+      </div>
+    </section>
+
+    <!-- 3. EXAM INSTRUCTIONS -->
+    <section id="view-instructions" class="card hidden" style="max-width:720px;margin:30px auto;">
+      <span class="brand-badge"><span class="brand-dot"></span> EXAM INSTRUCTIONS</span>
+      <h2 style="margin-top:16px;color:var(--navy);">Petunjuk Pengerjaan Ujian</h2>
+      <ol style="padding-left:22px;margin:18px 0;display:grid;gap:10px;color:var(--text);">
+        <li>Waktu pengerjaan adalah <strong>60 menit</strong> untuk seluruh 41 soal (Part I, Part II, dan Part III).</li>
+        <li>Timer akan langsung berjalan begitu kamu menekan tombol <strong>I Understand – Start Exam</strong>.</li>
+        <li>Kamu bebas berpindah antarbagian dan mengubah jawaban selama waktu masih tersedia.</li>
+        <li>Jawaban tersimpan otomatis di browser dan akan terkirim otomatis saat waktu mencapai <strong>00:00</strong>.</li>
+        <li>Dilarang membuka kamus, mesin penerjemah, catatan, atau asisten AI selama ujian berlangsung.</li>
+        <li>Skor dan catatan koreksi tidak langsung muncul; tutor akan menilai dan memberikan feedback secara manual.</li>
+      </ol>
+
+      <div style="display:flex;gap:12px;justify-content:space-between;margin-top:24px;">
+        <button type="button" class="btn btn-outline" onclick="goToView('register')">← Edit Identity</button>
+        <button type="button" class="btn btn-primary" onclick="startExamNow()">⏱ I Understand – Start Exam</button>
+      </div>
+    </section>
+
+    <!-- 4. EXAM DASHBOARD -->
+    <section id="view-dashboard" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h2 style="color:var(--navy);">Exam Mission Dashboard</h2>
+            <p style="color:var(--muted);font-size:0.93rem;">Pilih bagian ujian di bawah ini. Kamu dapat mengerjakan secara berurutan maupun berpindah bagian.</p>
+          </div>
+          <div style="min-width:220px;">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;margin-bottom:6px;">
+              <span>Overall Progress</span>
+              <span id="dashOverallText">0 / 41 (0%)</span>
+            </div>
+            <div class="progress-track"><div id="dashOverallBar" class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div class="sections-grid">
+          <!-- Part I -->
+          <div class="section-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:800;color:var(--royal);font-size:0.82rem;">PART I · 30 POINTS</span>
+                <span id="status-part1" class="badge badge-not-started">Not Started</span>
+              </div>
+              <h3 style="margin-top:10px;color:var(--navy);">Grammar Challenge</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Multiple Choice · 30 Questions (Saran: 20 menit)</p>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px;">
+                <span>Completed</span><span id="prog-text-1">0 / 30</span>
+              </div>
+              <div class="progress-track"><div id="prog-bar-1" class="progress-fill" style="width:0%"></div></div>
+              <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="openPart1(0)">Open Part I →</button>
+            </div>
+          </div>
+
+          <!-- Part II -->
+          <div class="section-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:800;color:var(--purple);font-size:0.82rem;">PART II · 40 POINTS</span>
+                <span id="status-part2" class="badge badge-not-started">Not Started</span>
+              </div>
+              <h3 style="margin-top:10px;color:var(--navy);">Translation Mission</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Sentence Translation · 10 Questions (Saran: 25 menit)</p>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px;">
+                <span>Completed</span><span id="prog-text-2">0 / 10</span>
+              </div>
+              <div class="progress-track"><div id="prog-bar-2" class="progress-fill" style="width:0%"></div></div>
+              <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="openPart2(0)">Open Part II →</button>
+            </div>
+          </div>
+
+          <!-- Part III -->
+          <div class="section-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-weight:800;color:#D97706;font-size:0.82rem;">PART III · 30 POINTS</span>
+                <span id="status-part3" class="badge badge-not-started">Not Started</span>
+              </div>
+              <h3 style="margin-top:10px;color:var(--navy);">Story Challenge</h3>
+              <p style="color:var(--muted);font-size:0.9rem;">Paragraph Translation · 1 Story (Saran: 15 menit)</p>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:6px;">
+                <span>Completed</span><span id="prog-text-3">0 / 1</span>
+              </div>
+              <div class="progress-track"><div id="prog-bar-3" class="progress-fill" style="width:0%"></div></div>
+              <button type="button" class="btn btn-primary" style="width:100%;margin-top:14px;" onclick="openPart3()">Open Part III →</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-orange" onclick="openReviewPage()">Review & Submit Final Answers →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PART I — MULTIPLE CHOICE -->
+    <section id="view-part1" class="hidden">
+      <div class="exam-workspace">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span style="font-weight:800;color:var(--royal);">PART I – MULTIPLE CHOICE</span>
+            <button type="button" id="mcFlagBtn" class="btn btn-outline" onclick="toggleMcFlag()">🚩 Flag for Review</button>
+          </div>
+          <h3 id="mcCounter" style="color:var(--muted);font-size:0.95rem;margin-top:8px;">Question 1 of 30</h3>
+
+          <div style="margin-top:16px;padding:18px;background:#F8FAFC;border-radius:14px;border:1px solid var(--border);">
+            <p id="mcQuestionEn" style="font-size:1.15rem;font-weight:700;color:var(--navy);white-space:pre-line;"></p>
+            <p id="mcQuestionId" style="font-size:0.95rem;font-style:italic;color:var(--muted);margin-top:8px;white-space:pre-line;"></p>
+          </div>
+
+          <div id="mcOptionsContainer" class="mc-options" role="radiogroup" aria-label="Answer choices"></div>
+
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+            <button type="button" id="mcPrevBtn" class="btn btn-outline" onclick="prevMc()">← Previous</button>
+            <button type="button" id="mcNextBtn" class="btn btn-primary" onclick="nextMc()">Next →</button>
+          </div>
+        </div>
+
+        <aside class="card" style="padding:20px;">
+          <h4 style="color:var(--navy);">Question Navigator</h4>
+          <p style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Biru: Terjawab · Kuning: Ditandai</p>
+          <div id="mcNavGrid" class="nav-grid"></div>
+          <button type="button" class="btn btn-outline" style="width:100%;margin-top:16px;" onclick="openPart2(0)">Go to Part II →</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 6. PART II — SENTENCE TRANSLATION -->
+    <section id="view-part2" class="hidden">
+      <div class="exam-workspace">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <span style="font-weight:800;color:var(--purple);">PART II – SENTENCE TRANSLATION (4 Points each)</span>
+            <button type="button" id="stFlagBtn" class="btn btn-outline" onclick="toggleStFlag()">🚩 Flag for Review</button>
+          </div>
+          <h3 id="stCounter" style="color:var(--muted);font-size:0.95rem;margin-top:8px;">Sentence 1 of 10</h3>
+
+          <div style="margin-top:16px;padding:18px;background:#F8FAFC;border-radius:14px;border:1px solid var(--border);">
+            <p style="font-size:0.82rem;font-weight:700;color:var(--muted);margin-bottom:4px;">Translate into correct English:</p>
+            <p id="stPromptText" style="font-size:1.15rem;font-weight:700;color:var(--navy);"></p>
+          </div>
+
+          <div class="form-group" style="margin-top:18px;">
+            <label for="stAnswerInput">Your English Translation:</label>
+            <textarea id="stAnswerInput" class="textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+              placeholder="Write your English translation here..." oninput="handleStInput(this.value)"></textarea>
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--muted);margin-top:6px;">
+              <span id="stWordCount">0 words</span>
+              <span id="stStatusLabel">Unanswered</span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap;">
+            <button type="button" id="stPrevBtn" class="btn btn-outline" onclick="prevSt()">← Previous</button>
+            <button type="button" id="stNextBtn" class="btn btn-primary" onclick="nextSt()">Next →</button>
+          </div>
+        </div>
+
+        <aside class="card" style="padding:20px;">
+          <h4 style="color:var(--navy);">Sentence Navigator</h4>
+          <div id="stNavGrid" class="nav-grid"></div>
+          <button type="button" class="btn btn-outline" style="width:100%;margin-top:16px;" onclick="openPart3()">Go to Part III →</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. PART III — PARAGRAPH TRANSLATION -->
+    <section id="view-part3" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <span style="font-weight:800;color:#D97706;">PART III – PARAGRAPH TRANSLATION (30 Points)</span>
+            <h2 style="color:var(--navy);margin-top:4px;">Story Challenge: My Weekend Activities</h2>
+          </div>
+          <button type="button" id="ptFlagBtn" class="btn btn-outline" onclick="togglePtFlag()">🚩 Flag for Review</button>
+        </div>
+
+        <div class="split-grid">
+          <div style="background:#F8FAFC;padding:22px;border-radius:16px;border:1.5px solid var(--border);">
+            <span class="badge badge-completed" style="margin-bottom:10px;">Source Text · 70 Words</span>
+            <h3 style="color:var(--navy);margin-bottom:10px;">My Weekend Activities</h3>
+            <p style="font-size:1.03rem;line-height:1.8;color:var(--text);">
+              Dulu saya sering menghabiskan akhir pekan di rumah. Namun, bulan lalu teman saya mengajak saya pergi ke taman kota. Kami mengambil banyak foto dan membeli makanan. Sejak saat itu, saya sudah mengunjungi taman tersebut tiga kali. Sekarang saya sedang menyiapkan tas karena besok kami berencana pergi ke sana lagi. Saya bisa membawa kamera sendiri. Biasanya kami berangkat pagi agar tidak kepanasan. Saya yakin kami akan menikmati waktu bersama di sana.
+            </p>
+          </div>
+
+          <div>
+            <label for="ptAnswerInput" style="display:block;font-weight:700;color:var(--navy);margin-bottom:8px;">
+              Your English Paragraph Translation:
+            </label>
+            <textarea id="ptAnswerInput" class="textarea" style="min-height:260px;" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+              placeholder="Translate the full paragraph into English here..." oninput="handlePtInput(this.value)"></textarea>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--muted);margin-top:8px;">
+              <span id="ptWordCount">0 words · 0 characters</span>
+              <span>Autosaved</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;gap:12px;margin-top:24px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline" onclick="openPart2(9)">← Back to Part II</button>
+          <button type="button" class="btn btn-orange" onclick="openReviewPage()">Review All Answers →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. REVIEW BEFORE SUBMISSION -->
+    <section id="view-review" class="card hidden" style="max-width:760px;margin:20px auto;">
+      <h2 style="color:var(--navy);">Review Before Submission</h2>
+      <p style="color:var(--muted);margin-top:4px;">Periksa kembali kelengkapan jawabanmu sebelum mengumpulkan ujian.</p>
+
+      <div id="reviewWarning" class="alert-note hidden" style="margin-top:16px;">
+        ⚠️ You still have unanswered questions. Would you like to review them before submitting?
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box"><strong id="revMcCount">0 / 30</strong><span>Part I (Multiple Choice)</span></div>
+        <div class="stat-box"><strong id="revStCount">0 / 10</strong><span>Part II (Sentence)</span></div>
+        <div class="stat-box"><strong id="revPtCount">0 / 1</strong><span>Part III (Paragraph)</span></div>
+        <div class="stat-box"><strong id="revFlagCount">0</strong><span>Flagged Questions</span></div>
+      </div>
+
+      <div id="revMissingDetails" style="font-size:0.9rem;color:var(--muted);margin-bottom:20px;"></div>
+
+      <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="goToView('dashboard')">← Back to Exam</button>
+        <button type="button" class="btn btn-primary" onclick="confirmAndSubmitExam()">✅ Submit Examination</button>
+      </div>
+    </section>
+
+    <!-- 9. SUBMISSION CONFIRMATION -->
+    <section id="view-submitted" class="card hidden" style="max-width:720px;margin:30px auto;text-align:center;">
+      <div style="width:68px;height:68px;border-radius:20px;background:var(--sky-soft);color:var(--royal);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 16px;">
+        🎉
+      </div>
+      <h2 style="color:var(--navy);">Examination Submitted Successfully!</h2>
+      <p style="color:var(--muted);max-width:540px;margin:8px auto 20px;">
+        Your answers have been recorded. Your tutor will review your work and provide your score and feedback manually.
+      </p>
+
+      <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:16px;padding:20px;text-align:left;max-width:520px;margin:0 auto;">
+        <p><strong>Submission ID:</strong> <span id="subReceiptId"></span></p>
+        <p><strong>Student Name:</strong> <span id="subReceiptName"></span></p>
+        <p><strong>Class:</strong> <span id="subReceiptClass"></span></p>
+        <p><strong>Student Code:</strong> <span id="subReceiptCode"></span></p>
+        <p><strong>Submitted At:</strong> <span id="subReceiptTime"></span></p>
+        <p><strong>Questions Answered:</strong> <span id="subReceiptAnswered"></span></p>
+      </div>
+
+      <div class="alert-note" style="max-width:520px;margin:18px auto;text-align:left;">
+        <strong>Penting (Mode File Offline):</strong> Jika ujian dikerjakan di perangkat berbeda dari perangkat tutor, klik tombol <strong>Download Answer File (.json)</strong> di bawah lalu kirimkan file tersebut ke tutor melalui WhatsApp/Classroom.
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:20px;">
+        <button type="button" class="btn btn-primary" onclick="downloadStudentSubmissionJson()">📥 Download Answer File (.json)</button>
+        <button type="button" class="btn btn-outline" onclick="copySubmissionId()">📋 Copy Submission ID</button>
+        <button type="button" class="btn btn-ghost" onclick="resetToHome()">Return to Home</button>
+      </div>
+    </section>
+
+    <!-- 10. TUTOR LOGIN -->
+    <section id="view-tutor-login" class="card hidden" style="max-width:460px;margin:40px auto;">
+      <span class="brand-badge"><span class="brand-dot"></span> TUTOR PORTAL</span>
+      <h2 style="margin-top:16px;color:var(--navy);">Tutor Login</h2>
+      <p style="color:var(--muted);font-size:0.9rem;margin-bottom:18px;">
+        Masuk untuk melihat hasil jawaban siswa, kunci jawaban, serta memberikan nilai dan feedback manual.
+      </p>
+
+      <div class="form-group">
+        <label for="tutorUser">Username</label>
+        <input id="tutorUser" class="input" type="text" placeholder="tutor" />
+      </div>
+      <div class="form-group">
+        <label for="tutorPass">Password</label>
+        <input id="tutorPass" class="input" type="password" placeholder="••••••••" />
+      </div>
+      <div id="tutorLoginError" class="alert-note hidden" style="margin-bottom:14px;">Username atau password salah.</div>
+
+      <div style="display:flex;justify-content:space-between;gap:10px;">
+        <button type="button" class="btn btn-outline" onclick="goToView('welcome')">← Back</button>
+        <button type="button" class="btn btn-navy" onclick="loginTutor()">Login to Dashboard →</button>
+      </div>
+    </section>
+
+    <!-- 11. TUTOR DASHBOARD -->
+    <section id="view-tutor-dashboard" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="brand-badge"><span class="brand-dot"></span> TUTOR DASHBOARD</span>
+            <h2 style="color:var(--navy);margin-top:10px;">Examination Submissions & Grading</h2>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <label class="btn btn-primary" style="cursor:pointer;">
+              📤 Import Student JSON
+              <input type="file" accept=".json" class="hidden" onchange="importStudentJson(event)" />
+            </label>
+            <button type="button" class="btn btn-outline" onclick="exportTutorCsv()">📊 Export CSV (Excel)</button>
+            <button type="button" class="btn btn-ghost" onclick="logoutTutor()">Logout</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><strong id="tdTotalSub">0</strong><span>Total Submissions</span></div>
+          <div class="stat-box"><strong id="tdPending">0</strong><span>Pending Review</span></div>
+          <div class="stat-box"><strong id="tdReviewed">0</strong><span>Reviewed</span></div>
+          <div class="stat-box"><strong id="tdAvgScore">-</strong><span>Average Final Score</span></div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <input id="tdSearch" class="input" style="max-width:280px;" placeholder="Search student name / ID..." oninput="renderTutorTable()" />
+          <select id="tdFilterStatus" class="select" style="max-width:200px;" onchange="renderTutorTable()">
+            <option value="all">All Status</option>
+            <option value="Pending Review">Pending Review</option>
+            <option value="Reviewed">Reviewed</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Student Name</th>
+                <th>Class</th>
+                <th>Code</th>
+                <th>Submitted At</th>
+                <th>MC (30)</th>
+                <th>Sentence (40)</th>
+                <th>Paragraph (30)</th>
+                <th>Final (100)</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tutorSubmissionsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. TUTOR INDIVIDUAL REVIEW PAGE -->
+    <section id="view-tutor-review" class="hidden">
+      <div class="card">
+        <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <button type="button" class="btn btn-outline" onclick="openTutorDashboard()">← Back to Submissions</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" onclick="window.print()">🖨 Print / Save PDF</button>
+            <button type="button" class="btn btn-primary" onclick="saveTutorAssessment()">💾 Save Assessment & Feedback</button>
+          </div>
+        </div>
+
+        <div id="trStudentHeader" style="background:#F8FAFC;padding:18px;border-radius:14px;border:1px solid var(--border);margin-bottom:20px;"></div>
+
+        <div class="tabs no-print">
+          <button type="button" class="tab-btn active" onclick="switchTutorTab('tab-mc', this)">Part I: Multiple Choice (30)</button>
+          <button type="button" class="tab-btn" onclick="switchTutorTab('tab-st', this)">Part II: Sentence Translation (40)</button>
+          <button type="button" class="tab-btn" onclick="switchTutorTab('tab-pt', this)">Part III: Paragraph Translation (30)</button>
+          <button type="button" class="tab-btn" onclick="switchTutorTab('tab-summary', this)">Final Summary & Feedback</button>
+        </div>
+
+        <div id="tab-mc" class="tutor-tab"></div>
+        <div id="tab-st" class="tutor-tab hidden"></div>
+        <div id="tab-pt" class="tutor-tab hidden"></div>
+        <div id="tab-summary" class="tutor-tab hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       BANK SOAL ASLI (30 MC + 10 SENTENCE + 1 PARAGRAPH) — TANPA KISI-KISI
+       ========================================================================= */
+    const MC_QUESTIONS = [
+      { id: "mc01", en: "My father usually _____ his car on Sunday mornings.", idn: "Ayah saya biasanya mencuci mobilnya setiap Minggu pagi.", options: [ { id: "A", text: "wash" }, { id: "B", text: "washes" }, { id: "C", text: "washed" }, { id: "D", text: "washing" } ], correct: "B" },
+      { id: "mc02", en: "We _____ at home yesterday because the weather was bad.", idn: "Kami berada di rumah kemarin karena cuacanya buruk.", options: [ { id: "A", text: "are" }, { id: "B", text: "was" }, { id: "C", text: "were" }, { id: "D", text: "have been" } ], correct: "C" },
+      { id: "mc03", en: "Be quiet! Your little brother _____ right now.", idn: "Diamlah! Adik laki-lakimu sedang tidur sekarang.", options: [ { id: "A", text: "is sleeping" }, { id: "B", text: "sleeps" }, { id: "C", text: "slept" }, { id: "D", text: "sleep" } ], correct: "A" },
+      { id: "mc04", en: "When I was a child, I _____ with my friends after school, but I don't anymore.", idn: "Ketika saya masih kecil, saya dulu sering bermain dengan teman-teman sepulang sekolah, tetapi sekarang tidak lagi.", options: [ { id: "A", text: "use to play" }, { id: "B", text: "used to played" }, { id: "C", text: "am used to play" }, { id: "D", text: "used to play" } ], correct: "D" },
+      { id: "mc05", en: "Sarah _____ her homework yet.", idn: "Sarah belum menyelesaikan pekerjaan rumahnya.", options: [ { id: "A", text: "doesn't finish" }, { id: "B", text: "hasn't finished" }, { id: "C", text: "isn't finishing" }, { id: "D", text: "haven't finished" } ], correct: "B" },
+      { id: "mc06", en: "A: These bags are really heavy.\nB: Don't worry. I _____ you carry them.", idn: "A: Tas-tas ini sangat berat.\nB: Jangan khawatir. Saya akan membantumu membawanya.", options: [ { id: "A", text: "helped" }, { id: "B", text: "helping" }, { id: "C", text: "will help" }, { id: "D", text: "will helped" } ], correct: "C" },
+      { id: "mc07", en: "_____ your sister speak English fluently?", idn: "Apakah saudara perempuanmu bisa berbicara bahasa Inggris dengan lancar?", options: [ { id: "A", text: "Can" }, { id: "B", text: "Does can" }, { id: "C", text: "Is can" }, { id: "D", text: "Can does" } ], correct: "A" },
+      { id: "mc08", en: "We have bought the tickets. We _____ Bali next week.", idn: "Kami sudah membeli tiketnya. Kami berencana mengunjungi Bali minggu depan.", options: [ { id: "A", text: "going to visit" }, { id: "B", text: "is going to visit" }, { id: "C", text: "are going to visiting" }, { id: "D", text: "are going to visit" } ], correct: "D" },
+      { id: "mc09", en: "Where _____ you put my phone last night?", idn: "Di mana kamu meletakkan ponsel saya tadi malam?", options: [ { id: "A", text: "do" }, { id: "B", text: "did" }, { id: "C", text: "were" }, { id: "D", text: "have" } ], correct: "B" },
+      { id: "mc10", en: "My parents _____ usually busy on weekends.", idn: "Orang tua saya biasanya tidak sibuk pada akhir pekan.", options: [ { id: "A", text: "is not" }, { id: "B", text: "do not" }, { id: "C", text: "are not" }, { id: "D", text: "does not" } ], correct: "C" },
+      { id: "mc11", en: "_____ you ever _____ Japanese food?", idn: "Apakah kamu pernah makan makanan Jepang?", options: [ { id: "A", text: "Did – eaten" }, { id: "B", text: "Do – ate" }, { id: "C", text: "Has – eaten" }, { id: "D", text: "Have – eaten" } ], correct: "D" },
+      { id: "mc12", en: "I didn't _____ vegetables when I was younger.", idn: "Dulu saya tidak biasa makan sayuran ketika masih kecil.", options: [ { id: "A", text: "use to eat" }, { id: "B", text: "used to eat" }, { id: "C", text: "use to ate" }, { id: "D", text: "used to eating" } ], correct: "A" },
+      { id: "mc13", en: "Why _____ those students _____ outside the classroom right now?", idn: "Mengapa siswa-siswa itu sedang berdiri di luar kelas sekarang?", options: [ { id: "A", text: "do – standing" }, { id: "B", text: "is – standing" }, { id: "C", text: "are – standing" }, { id: "D", text: "are – stand" } ], correct: "C" },
+      { id: "mc14", en: "I'm sure you _____ a great teacher someday.", idn: "Saya yakin kamu akan menjadi guru yang hebat suatu hari nanti.", options: [ { id: "A", text: "will be" }, { id: "B", text: "will" }, { id: "C", text: "will being" }, { id: "D", text: "will are" } ], correct: "A" },
+      { id: "mc15", en: "_____ Rina going to join the competition next month?", idn: "Apakah Rina berencana mengikuti perlombaan bulan depan?", options: [ { id: "A", text: "Does" }, { id: "B", text: "Is" }, { id: "C", text: "Will" }, { id: "D", text: "Has" } ], correct: "B" },
+      { id: "mc16", en: "When I was three years old, I _____ read or write.", idn: "Ketika saya berusia tiga tahun, saya belum bisa membaca atau menulis.", options: [ { id: "A", text: "can't" }, { id: "B", text: "don't can" }, { id: "C", text: "couldn't to" }, { id: "D", text: "couldn't" } ], correct: "D" },
+      { id: "mc17", en: "How often _____ your mother _____ the kitchen?", idn: "Seberapa sering ibumu membersihkan dapur?", options: [ { id: "A", text: "do – clean" }, { id: "B", text: "does – cleans" }, { id: "C", text: "does – clean" }, { id: "D", text: "is – clean" } ], correct: "C" },
+      { id: "mc18", en: "Kevin didn't _____ to school last Monday.", idn: "Kevin tidak pergi ke sekolah hari Senin lalu.", options: [ { id: "A", text: "go" }, { id: "B", text: "went" }, { id: "C", text: "goes" }, { id: "D", text: "going" } ], correct: "A" },
+      { id: "mc19", en: "They _____ television at the moment. They are doing their homework.", idn: "Mereka sedang tidak menonton televisi saat ini. Mereka sedang mengerjakan pekerjaan rumah.", options: [ { id: "A", text: "don't watch" }, { id: "B", text: "aren't watching" }, { id: "C", text: "didn't watch" }, { id: "D", text: "haven't watched" } ], correct: "B" },
+      { id: "mc20", en: "My uncle _____ sick for three days.", idn: "Paman saya sudah sakit selama tiga hari.", options: [ { id: "A", text: "is" }, { id: "B", text: "was" }, { id: "C", text: "have been" }, { id: "D", text: "has been" } ], correct: "D", note: "Catatan tutor: 'was' juga dapat benar jika konteksnya sudah sembuh di masa lampau." },
+      { id: "mc21", en: "My sister _____ very shy, but now she is confident.", idn: "Saudara perempuan saya dulunya sangat pemalu, tetapi sekarang dia percaya diri.", options: [ { id: "A", text: "used to being" }, { id: "B", text: "use to be" }, { id: "C", text: "used to be" }, { id: "D", text: "used to was" } ], correct: "C" },
+      { id: "mc22", en: "Don't worry. I _____ tell anyone your secret. I promise.", idn: "Jangan khawatir. Saya tidak akan memberi tahu siapa pun tentang rahasiamu. Saya berjanji.", options: [ { id: "A", text: "don't" }, { id: "B", text: "won't" }, { id: "C", text: "didn't" }, { id: "D", text: "am not" } ], correct: "B" },
+      { id: "mc23", en: "_____ you ride a bicycle when you were six years old?", idn: "Apakah kamu bisa mengendarai sepeda ketika berusia enam tahun?", options: [ { id: "A", text: "Could" }, { id: "B", text: "Can" }, { id: "C", text: "Were" }, { id: "D", text: "Did can" } ], correct: "A" },
+      { id: "mc24", en: "We have decided to stay at home. We _____ go anywhere this weekend.", idn: "Kami sudah memutuskan untuk tetap di rumah. Kami tidak berencana pergi ke mana pun akhir pekan ini.", options: [ { id: "A", text: "don't going to" }, { id: "B", text: "isn't going to" }, { id: "C", text: "aren't going to" }, { id: "D", text: "aren't going" } ], correct: "C" },
+      { id: "mc25", en: "Water _____ at 100 degrees Celsius under normal atmospheric pressure.", idn: "Air mendidih pada suhu 100 derajat Celsius dalam tekanan atmosfer normal.", options: [ { id: "A", text: "boil" }, { id: "B", text: "boiling" }, { id: "C", text: "boiled" }, { id: "D", text: "boils" } ], correct: "D" },
+      { id: "mc26", en: "My mother _____ me a new pair of shoes two days ago.", idn: "Ibu saya membelikan saya sepasang sepatu baru dua hari yang lalu.", options: [ { id: "A", text: "bought" }, { id: "B", text: "buys" }, { id: "C", text: "buy" }, { id: "D", text: "has bought" } ], correct: "A" },
+      { id: "mc27", en: "Look! The children _____ after a butterfly in the garden.", idn: "Lihat! Anak-anak sedang mengejar seekor kupu-kupu di taman.", options: [ { id: "A", text: "run" }, { id: "B", text: "are running" }, { id: "C", text: "is running" }, { id: "D", text: "ran" } ], correct: "B" },
+      { id: "mc28", en: "This is my third visit to this museum. I _____ here twice before.", idn: "Ini adalah kunjungan ketiga saya ke museum ini. Saya sudah pernah ke sini dua kali sebelumnya.", options: [ { id: "A", text: "am" }, { id: "B", text: "was" }, { id: "C", text: "has been" }, { id: "D", text: "have been" } ], correct: "D" },
+      { id: "mc29", en: "Did your grandfather _____ in this village when he was young?", idn: "Apakah kakekmu dulu tinggal di desa ini ketika masih muda?", options: [ { id: "A", text: "used to live" }, { id: "B", text: "use to lived" }, { id: "C", text: "use to live" }, { id: "D", text: "used to lived" } ], correct: "C" },
+      { id: "mc30", en: "Do you think people _____ on another planet someday?", idn: "Apakah menurutmu manusia akan tinggal di planet lain suatu hari nanti?", options: [ { id: "A", text: "will live" }, { id: "B", text: "will living" }, { id: "C", text: "will lived" }, { id: "D", text: "will lives" } ], correct: "A" }
+    ];
+
+    const SENTENCE_QUESTIONS = [
+      { id: "st01", text: "Dia biasanya berjalan kaki ke sekolah, tetapi sekarang dia sedang menunggu bus." },
+      { id: "st02", text: "Dulu saya sering bermain di taman ini, tetapi tahun lalu saya pindah ke kota lain." },
+      { id: "st03", text: "Saya bisa memperbaiki sepeda ini. Saya akan membantumu." },
+      { id: "st04", text: "Kami sudah membeli semua bahan, dan kami berencana membuat kue besok." },
+      { id: "st05", text: "Kakak perempuan saya sekarang tinggal di Jakarta, tetapi ketika berusia lima tahun, dia belum bisa membaca." },
+      { id: "st06", text: "Saya membeli buku ini kemarin, tetapi saya belum membacanya." },
+      { id: "st07", text: "Apakah kamu dulu takut pada kucing?" },
+      { id: "st08", text: "Mengapa mereka tidak mengerjakan tugas mereka sekarang?" },
+      { id: "st09", text: "Saya rasa dia tidak akan datang ke pesta malam ini." },
+      { id: "st10", text: "Apakah kalian berencana menginap di rumah nenek akhir pekan ini?" }
+    ];
+
+    const PARAGRAPH_SOURCE = "Dulu saya sering menghabiskan akhir pekan di rumah. Namun, bulan lalu teman saya mengajak saya pergi ke taman kota. Kami mengambil banyak foto dan membeli makanan. Sejak saat itu, saya sudah mengunjungi taman tersebut tiga kali. Sekarang saya sedang menyiapkan tas karena besok kami berencana pergi ke sana lagi. Saya bisa membawa kamera sendiri. Biasanya kami berangkat pagi agar tidak kepanasan. Saya yakin kami akan menikmati waktu bersama di sana.";
+
+    /* =========================================================================
+       STATE & STORAGE KEYS
+       ========================================================================= */
+    const STORAGE_ACTIVE_KEY = "jago_inggris_active_attempt_v1";
+    const STORAGE_SUBMISSIONS_KEY = "jago_inggris_submissions_v1";
+    const TUTOR_CREDENTIALS = { user: "tutor", pass: "jagoinggris2026" };
+    const EXAM_DURATION_SEC = 60 * 60; // 60 menit
+
+    let attempt = null;
+    let timerInterval = null;
+    let currentMcIdx = 0;
+    let currentStIdx = 0;
+    let currentReviewSubId = null;
+
+    /* =========================================================================
+       NAVIGATION & VIEW MANAGEMENT
+       ========================================================================= */
+    function goToView(viewId) {
+      document.querySelectorAll("main > section").forEach(el => el.classList.add("hidden"));
+      const target = document.getElementById("view-" + viewId);
+      if (target) target.classList.remove("hidden");
+
+      const topbar = document.getElementById("examTopbar");
+      const inExamViews = ["dashboard", "part1", "part2", "part3", "review"];
+      if (attempt && !attempt.submitted && inExamViews.includes(viewId)) {
+        topbar.classList.remove("hidden");
+        updateTopbarProgress();
+      } else {
+        topbar.classList.add("hidden");
+      }
+
+      if (viewId === "dashboard") updateDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleQuickRules() {
+      document.getElementById("quickRulesBox").classList.toggle("hidden");
+    }
+
+    /* =========================================================================
+       REGISTRATION & EXAM INITIALIZATION
+       ========================================================================= */
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function proceedToInstructions() {
+      const name = document.getElementById("regName").value.trim();
+      const cls = document.getElementById("regClass").value.trim();
+      const code = document.getElementById("regCode").value.trim();
+      const agree = document.getElementById("regAgree").checked;
+      const err = document.getElementById("regError");
+
+      if (!name || !cls || !code) {
+        err.textContent = "Harap lengkapi Nama Lengkap, Kelas, dan Kode Peserta.";
+        err.classList.remove("hidden");
+        return;
+      }
+      if (!agree) {
+        err.textContent = "Silakan centang pernyataan kesiapan ujian terlebih dahulu.";
+        err.classList.remove("hidden");
+        return;
+      }
+      err.classList.add("hidden");
+      goToView("instructions");
+    }
+
+    function startExamNow() {
+      const name = document.getElementById("regName").value.trim();
+      const cls = document.getElementById("regClass").value.trim();
+      const code = document.getElementById("regCode").value.trim();
+
+      const now = Date.now();
+      const mcOrder = shuffleArray(MC_QUESTIONS.map(q => q.id));
+      const mcOptionOrders = {};
+      MC_QUESTIONS.forEach(q => {
+        mcOptionOrders[q.id] = shuffleArray(["A", "B", "C", "D"]);
+      });
+
+      attempt = {
+        submissionId: "SUB-" + Math.random().toString(36).substring(2, 8).toUpperCase(),
+        studentName: name,
+        studentClass: cls,
+        studentCode: code,
+        startedAt: now,
+        expiresAt: now + EXAM_DURATION_SEC * 1000,
+        submitted: false,
+        submittedAt: null,
+        mcOrder,
+        mcOptionOrders,
+        mcAnswers: {},      // { mc01: "B" }
+        stAnswers: {},      // { st01: "..." }
+        ptAnswer: "",
+        flags: { mc: {}, st: {}, pt: false }
+      };
+
+      saveActiveAttempt();
+      startTimerLoop();
+      document.getElementById("topbarStudentName").textContent = `${attempt.studentName} (${attempt.studentClass})`;
+      goToView("dashboard");
+    }
+
+    function saveActiveAttempt() {
+      if (!attempt) return;
+      localStorage.setItem(STORAGE_ACTIVE_KEY, JSON.stringify(attempt));
+      const badge = document.getElementById("autosaveBadge");
+      if (badge) {
+        badge.textContent = "✓ Saved " + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      }
+    }
+
+    /* =========================================================================
+       COUNTDOWN TIMER (60 MENIT ANTI-RESET SAAT REFRESH)
+       ========================================================================= */
+    function startTimerLoop() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(updateTimerUI, 500);
+    }
+
+    function updateTimerUI() {
+      if (!attempt || attempt.submitted) return;
+      const remainingMs = attempt.expiresAt - Date.now();
+      const timerEl = document.getElementById("timerDisplay");
+
+      if (remainingMs <= 0) {
+        timerEl.textContent = "⏱ 00:00";
+        clearInterval(timerInterval);
+        finalizeExamSubmission(true);
+        return;
+      }
+
+      const totalSec = Math.ceil(remainingMs / 1000);
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      timerEl.textContent = `⏱ ${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+
+      timerEl.classList.remove("timer-warn-15", "timer-warn-5", "timer-warn-1");
+      if (totalSec <= 60) timerEl.classList.add("timer-warn-1");
+      else if (totalSec <= 300) timerEl.classList.add("timer-warn-5");
+      else if (totalSec <= 900) timerEl.classList.add("timer-warn-15");
+    }
+
+    /* =========================================================================
+       PROGRESS & DASHBOARD
+       ========================================================================= */
+    function getCompletionStats() {
+      const mcDone = Object.keys(attempt.mcAnswers).length;
+      const stDone = SENTENCE_QUESTIONS.filter(q => (attempt.stAnswers[q.id] || "").trim().length > 0).length;
+      const ptDone = (attempt.ptAnswer || "").trim().length > 0 ? 1 : 0;
+      const totalDone = mcDone + stDone + ptDone;
+      return { mcDone, stDone, ptDone, totalDone };
+    }
+
+    function updateTopbarProgress() {
+      if (!attempt) return;
+      const { totalDone } = getCompletionStats();
+      document.getElementById("topbarProgressText").textContent = `Answered: ${totalDone} / 41`;
+    }
+
+    function setSectionBadge(elId, done, total) {
+      const el = document.getElementById(elId);
+      el.className = "badge";
+      if (done === 0) {
+        el.classList.add("badge-not-started");
+        el.textContent = "Not Started";
+      } else if (done < total) {
+        el.classList.add("badge-in-progress");
+        el.textContent = "In Progress";
+      } else {
+        el.classList.add("badge-completed");
+        el.textContent = "Completed";
+      }
+    }
+
+    function updateDashboard() {
+      if (!attempt) return;
+      const { mcDone, stDone, ptDone, totalDone } = getCompletionStats();
+      const pct = Math.round((totalDone / 41) * 100);
+
+      document.getElementById("dashOverallText").textContent = `${totalDone} / 41 (${pct}%)`;
+      document.getElementById("dashOverallBar").style.width = pct + "%";
+
+      document.getElementById("prog-text-1").textContent = `${mcDone} / 30`;
+      document.getElementById("prog-bar-1").style.width = `${(mcDone / 30) * 100}%`;
+      setSectionBadge("status-part1", mcDone, 30);
+
+      document.getElementById("prog-text-2").textContent = `${stDone} / 10`;
+      document.getElementById("prog-bar-2").style.width = `${(stDone / 10) * 100}%`;
+      setSectionBadge("status-part2", stDone, 10);
+
+      document.getElementById("prog-text-3").textContent = `${ptDone} / 1`;
+      document.getElementById("prog-bar-3").style.width = `${ptDone * 100}%`;
+      setSectionBadge("status-part3", ptDone, 1);
+
+      updateTopbarProgress();
+    }
+
+    /* =========================================================================
+       PART I: MULTIPLE CHOICE
+       ========================================================================= */
+    function openPart1(idx = 0) {
+      currentMcIdx = idx;
+      goToView("part1");
+      renderMcQuestion();
+    }
+
+    function renderMcQuestion() {
+      const qId = attempt.mcOrder[currentMcIdx];
+      const q = MC_QUESTIONS.find(item => item.id === qId);
+      const optOrder = attempt.mcOptionOrders[qId];
+      const selectedOptId = attempt.mcAnswers[qId] || null;
+      const isFlagged = !!attempt.flags.mc[qId];
+
+      document.getElementById("mcCounter").textContent = `Question ${currentMcIdx + 1} of 30`;
+      document.getElementById("mcQuestionEn").textContent = `${currentMcIdx + 1}. ${q.en}`;
+      document.getElementById("mcQuestionId").textContent = q.idn;
+
+      const flagBtn = document.getElementById("mcFlagBtn");
+      flagBtn.textContent = isFlagged ? "🚩 Flagged (Click to Unflag)" : "🚩 Flag for Review";
+      flagBtn.className = isFlagged ? "btn btn-orange" : "btn btn-outline";
+
+      const container = document.getElementById("mcOptionsContainer");
+      container.innerHTML = "";
+      const displayLabels = ["A", "B", "C", "D"];
+
+      optOrder.forEach((origOptId, displayIdx) => {
+        const optObj = q.options.find(o => o.id === origOptId);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mc-option" + (selectedOptId === origOptId ? " selected" : "");
+        btn.setAttribute("role", "radio");
+        btn.setAttribute("aria-checked", selectedOptId === origOptId ? "true" : "false");
+        btn.innerHTML = `
+          <span class="opt-letter">${displayLabels[displayIdx]}</span>
+          <span>${optObj.text}</span>
+        `;
+        btn.onclick = () => selectMcOption(qId, origOptId);
+        container.appendChild(btn);
+      });
+
+      document.getElementById("mcPrevBtn").disabled = currentMcIdx === 0;
+      document.getElementById("mcNextBtn").textContent = currentMcIdx === 29 ? "Go to Part II →" : "Next →";
+
+      renderMcNavigator();
+    }
+
+    function selectMcOption(qId, origOptId) {
+      attempt.mcAnswers[qId] = origOptId;
+      saveActiveAttempt();
+      updateTopbarProgress();
+      renderMcQuestion();
+    }
+
+    function toggleMcFlag() {
+      const qId = attempt.mcOrder[currentMcIdx];
+      attempt.flags.mc[qId] = !attempt.flags.mc[qId];
+      saveActiveAttempt();
+      renderMcQuestion();
+    }
+
+    function prevMc() {
+      if (currentMcIdx > 0) {
+        currentMcIdx--;
+        renderMcQuestion();
+      }
+    }
+
+    function nextMc() {
+      if (currentMcIdx < 29) {
+        currentMcIdx++;
+        renderMcQuestion();
+      } else {
+        openPart2(0);
+      }
+    }
+
+    function renderMcNavigator() {
+      const grid = document.getElementById("mcNavGrid");
+      grid.innerHTML = "";
+      attempt.mcOrder.forEach((qId, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num";
+        if (attempt.mcAnswers[qId]) btn.classList.add("answered");
+        if (attempt.flags.mc[qId]) btn.classList.add("flagged");
+        if (idx === currentMcIdx) btn.classList.add("current");
+        btn.textContent = idx + 1;
+        btn.onclick = () => { currentMcIdx = idx; renderMcQuestion(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       PART II: SENTENCE TRANSLATION
+       ========================================================================= */
+    function openPart2(idx = 0) {
+      currentStIdx = idx;
+      goToView("part2");
+      renderStQuestion();
+    }
+
+    function renderStQuestion() {
+      const q = SENTENCE_QUESTIONS[currentStIdx];
+      const val = attempt.stAnswers[q.id] || "";
+      const isFlagged = !!attempt.flags.st[q.id];
+
+      document.getElementById("stCounter").textContent = `Sentence ${currentStIdx + 1} of 10`;
+      document.getElementById("stPromptText").textContent = `${currentStIdx + 1}. ${q.text}`;
+
+      const input = document.getElementById("stAnswerInput");
+      input.value = val;
+
+      const flagBtn = document.getElementById("stFlagBtn");
+      flagBtn.textContent = isFlagged ? "🚩 Flagged" : "🚩 Flag for Review";
+      flagBtn.className = isFlagged ? "btn btn-orange" : "btn btn-outline";
+
+      updateStMeta(val);
+      document.getElementById("stPrevBtn").disabled = currentStIdx === 0;
+      document.getElementById("stNextBtn").textContent = currentStIdx === 9 ? "Go to Part III →" : "Next →";
+
+      renderStNavigator();
+    }
+
+    function handleStInput(val) {
+      const q = SENTENCE_QUESTIONS[currentStIdx];
+      attempt.stAnswers[q.id] = val;
+      saveActiveAttempt();
+      updateTopbarProgress();
+      updateStMeta(val);
+      renderStNavigator();
+    }
+
+    function updateStMeta(val) {
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById("stWordCount").textContent = `${words} words`;
+      document.getElementById("stStatusLabel").textContent = val.trim() ? "✓ Answered" : "Unanswered";
+    }
+
+    function toggleStFlag() {
+      const q = SENTENCE_QUESTIONS[currentStIdx];
+      attempt.flags.st[q.id] = !attempt.flags.st[q.id];
+      saveActiveAttempt();
+      renderStQuestion();
+    }
+
+    function prevSt() {
+      if (currentStIdx > 0) { currentStIdx--; renderStQuestion(); }
+    }
+
+    function nextSt() {
+      if (currentStIdx < 9) { currentStIdx++; renderStQuestion(); }
+      else openPart3();
+    }
+
+    function renderStNavigator() {
+      const grid = document.getElementById("stNavGrid");
+      grid.innerHTML = "";
+      SENTENCE_QUESTIONS.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-num";
+        if ((attempt.stAnswers[q.id] || "").trim()) btn.classList.add("answered");
+        if (attempt.flags.st[q.id]) btn.classList.add("flagged");
+        if (idx === currentStIdx) btn.classList.add("current");
+        btn.textContent = idx + 1;
+        btn.onclick = () => { currentStIdx = idx; renderStQuestion(); };
+        grid.appendChild(btn);
+      });
+    }
+
+    /* =========================================================================
+       PART III: PARAGRAPH TRANSLATION
+       ========================================================================= */
+    function openPart3() {
+      goToView("part3");
+      const input = document.getElementById("ptAnswerInput");
+      input.value = attempt.ptAnswer || "";
+      updatePtMeta(input.value);
+
+      const flagBtn = document.getElementById("ptFlagBtn");
+      flagBtn.textContent = attempt.flags.pt ? "🚩 Flagged" : "🚩 Flag for Review";
+      flagBtn.className = attempt.flags.pt ? "btn btn-orange" : "btn btn-outline";
+    }
+
+    function handlePtInput(val) {
+      attempt.ptAnswer = val;
+      saveActiveAttempt();
+      updateTopbarProgress();
+      updatePtMeta(val);
+    }
+
+    function updatePtMeta(val) {
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      document.getElementById("ptWordCount").textContent = `${words} words · ${val.length} characters`;
+    }
+
+    function togglePtFlag() {
+      attempt.flags.pt = !attempt.flags.pt;
+      saveActiveAttempt();
+      openPart3();
+    }
+
+    /* =========================================================================
+       REVIEW & SUBMISSION
+       ========================================================================= */
+    function openReviewPage() {
+      const { mcDone, stDone, ptDone, totalDone } = getCompletionStats();
+      document.getElementById("revMcCount").textContent = `${mcDone} / 30`;
+      document.getElementById("revStCount").textContent = `${stDone} / 10`;
+      document.getElementById("revPtCount").textContent = `${ptDone} / 1`;
+
+      const mcFlags = Object.values(attempt.flags.mc).filter(Boolean).length;
+      const stFlags = Object.values(attempt.flags.st).filter(Boolean).length;
+      const ptFlags = attempt.flags.pt ? 1 : 0;
+      document.getElementById("revFlagCount").textContent = mcFlags + stFlags + ptFlags;
+
+      const warn = document.getElementById("reviewWarning");
+      if (totalDone < 41) {
+        warn.classList.remove("hidden");
+        document.getElementById("revMissingDetails").textContent = `Masih ada ${41 - totalDone} soal yang belum terisi. Kamu tetap dapat mengumpulkan ujian sekarang atau kembali melengkapinya.`;
+      } else {
+        warn.classList.add("hidden");
+        document.getElementById("revMissingDetails").textContent = "Semua bagian ujian sudah terisi lengkap.";
+      }
+      goToView("review");
+    }
+
+    function confirmAndSubmitExam() {
+      if (!confirm("Apakah kamu yakin ingin mengumpulkan jawaban akhir sekarang? Jawaban tidak dapat diubah setelah dikirim.")) return;
+      finalizeExamSubmission(false);
+    }
+
+    function finalizeExamSubmission(isAutoSubmit) {
+      if (!attempt || attempt.submitted) return;
+      if (timerInterval) clearInterval(timerInterval);
+
+      attempt.submitted = true;
+      attempt.autoSubmitted = isAutoSubmit;
+      attempt.submittedAt = new Date().toISOString();
+
+      const { totalDone } = getCompletionStats();
+
+      // Hitung skor MC secara internal HANYA untuk tutor (tidak ditampilkan ke siswa)
+      let mcCorrectCount = 0;
+      MC_QUESTIONS.forEach(q => {
+        if (attempt.mcAnswers[q.id] === q.correct) mcCorrectCount++;
+      });
+
+      const submissionRecord = {
+        ...attempt,
+        totalAnswered: totalDone,
+        grading: {
+          status: "Pending Review",
+          mcScore: mcCorrectCount, // dapat disesuaikan tutor
+          stScores: {},            // { st01: 0..4 }
+          stFeedback: {},          // { st01: "..." }
+          ptScore: null,           // 0..30
+          ptFeedback: "",
+          generalFeedback: ""
+        }
+      };
+
+      const allSubs = getAllSubmissions();
+      allSubs.push(submissionRecord);
+      localStorage.setItem(STORAGE_SUBMISSIONS_KEY, JSON.stringify(allSubs));
+      localStorage.removeItem(STORAGE_ACTIVE_KEY);
+
+      document.getElementById("subReceiptId").textContent = submissionRecord.submissionId;
+      document.getElementById("subReceiptName").textContent = submissionRecord.studentName;
+      document.getElementById("subReceiptClass").textContent = submissionRecord.studentClass;
+      document.getElementById("subReceiptCode").textContent = submissionRecord.studentCode;
+      document.getElementById("subReceiptTime").textContent = new Date(submissionRecord.submittedAt).toLocaleString();
+      document.getElementById("subReceiptAnswered").textContent = `${totalDone} / 41`;
+
+      window._lastSubmissionRecord = submissionRecord;
+      goToView("submitted");
+    }
+
+    function downloadStudentSubmissionJson() {
+      const rec = window._lastSubmissionRecord;
+      if (!rec) return;
+      const blob = new Blob([JSON.stringify(rec, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `JagoInggris_${rec.studentName.replace(/\s+/g, "_")}_${rec.submissionId}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copySubmissionId() {
+      const id = document.getElementById("subReceiptId").textContent;
+      navigator.clipboard?.writeText(id);
+      alert("Submission ID disalin: " + id);
+    }
+
+    function resetToHome() {
+      attempt = null;
+      goToView("welcome");
+    }
+
+    /* =========================================================================
+       TUTOR DASHBOARD & MANUAL GRADING
+       ========================================================================= */
+    function getAllSubmissions() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_SUBMISSIONS_KEY) || "[]");
+      } catch { return []; }
+    }
+
+    function saveAllSubmissions(list) {
+      localStorage.setItem(STORAGE_SUBMISSIONS_KEY, JSON.stringify(list));
+    }
+
+    function loginTutor() {
+      const u = document.getElementById("tutorUser").value.trim();
+      const p = document.getElementById("tutorPass").value;
+      const err = document.getElementById("tutorLoginError");
+      if (u === TUTOR_CREDENTIALS.user && p === TUTOR_CREDENTIALS.pass) {
+        err.classList.add("hidden");
+        sessionStorage.setItem("jago_tutor_auth", "1");
+        openTutorDashboard();
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutTutor() {
+      sessionStorage.removeItem("jago_tutor_auth");
+      goToView("welcome");
+    }
+
+    function openTutorDashboard() {
+      if (sessionStorage.getItem("jago_tutor_auth") !== "1") {
+        goToView("tutor-login");
+        return;
+      }
+      goToView("tutor-dashboard");
+      renderTutorTable();
+    }
+
+    function computeScores(sub) {
+      const g = sub.grading || {};
+      const mc = typeof g.mcScore === "number" ? g.mcScore : 0;
+      const stTotal = SENTENCE_QUESTIONS.reduce((acc, q) => acc + (Number(g.stScores?.[q.id]) || 0), 0);
+      const hasStGraded = Object.keys(g.stScores || {}).length > 0;
+      const pt = g.ptScore !== null && g.ptScore !== "" && g.ptScore !== undefined ? Number(g.ptScore) : null;
+      const finalScore = mc + stTotal + (pt ?? 0);
+      return { mc, stTotal, hasStGraded, pt, finalScore };
+    }
+
+    function renderTutorTable() {
+      const list = getAllSubmissions();
+      const query = document.getElementById("tdSearch").value.toLowerCase();
+      const statusFilter = document.getElementById("tdFilterStatus").value;
+
+      const reviewedList = list.filter(s => s.grading?.status === "Reviewed");
+      document.getElementById("tdTotalSub").textContent = list.length;
+      document.getElementById("tdPending").textContent = list.length - reviewedList.length;
+      document.getElementById("tdReviewed").textContent = reviewedList.length;
+
+      if (reviewedList.length > 0) {
+        const avg = reviewedList.reduce((acc, s) => acc + computeScores(s).finalScore, 0) / reviewedList.length;
+        document.getElementById("tdAvgScore").textContent = avg.toFixed(1);
+      } else {
+        document.getElementById("tdAvgScore").textContent = "-";
+      }
+
+      const filtered = list.filter(s => {
+        const matchQ = s.studentName.toLowerCase().includes(query) || s.studentCode.toLowerCase().includes(query) || s.submissionId.toLowerCase().includes(query);
+        const matchS = statusFilter === "all" || (s.grading?.status || "Pending Review") === statusFilter;
+        return matchQ && matchS;
+      });
+
+      const tbody = document.getElementById("tutorSubmissionsBody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;color:var(--muted);padding:24px;">Belum ada data submission. Gunakan tombol <strong>Import Student JSON</strong> jika siswa mengerjakan dari perangkat lain.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s, idx) => {
+        const sc = computeScores(s);
+        const status = s.grading?.status || "Pending Review";
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(s.studentName)}</strong><br><small style="color:var(--muted);">${s.submissionId}</small></td>
+            <td>${escapeHtml(s.studentClass)}</td>
+            <td>${escapeHtml(s.studentCode)}</td>
+            <td>${new Date(s.submittedAt).toLocaleString()}</td>
+            <td>${sc.mc} / 30</td>
+            <td>${sc.hasStGraded ? sc.stTotal + " / 40" : "Not Graded"}</td>
+            <td>${sc.pt !== null ? sc.pt + " / 30" : "Not Graded"}</td>
+            <td><strong>${status === "Reviewed" ? sc.finalScore + " / 100" : "Pending"}</strong></td>
+            <td><span class="badge ${status === "Reviewed" ? "badge-completed" : "badge-in-progress"}">${status}</span></td>
+            <td>
+              <button type="button" class="btn btn-primary" style="padding:6px 12px;min-height:36px;font-size:0.85rem;" onclick="openIndividualReview('${s.submissionId}')">Grade</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function importStudentJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!data.submissionId || !data.studentName) throw new Error("Format tidak valid");
+          const list = getAllSubmissions();
+          const existingIdx = list.findIndex(item => item.submissionId === data.submissionId);
+          if (existingIdx >= 0) list[existingIdx] = data;
+          else list.push(data);
+          saveAllSubmissions(list);
+          renderTutorTable();
+          alert("Berhasil mengimpor jawaban: " + data.studentName);
+        } catch (err) {
+          alert("File JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    /* =========================================================================
+       INDIVIDUAL STUDENT REVIEW (TUTOR)
+       ========================================================================= */
+    function openIndividualReview(subId) {
+      const list = getAllSubmissions();
+      const sub = list.find(s => s.submissionId === subId);
+      if (!sub) return;
+      currentReviewSubId = subId;
+
+      document.getElementById("trStudentHeader").innerHTML = `
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h3 style="color:var(--navy);">${escapeHtml(sub.studentName)} — ${escapeHtml(sub.studentClass)}</h3>
+            <p style="font-size:0.88rem;color:var(--muted);">Code: <strong>${escapeHtml(sub.studentCode)}</strong> · ID: <strong>${sub.submissionId}</strong> · Submitted: ${new Date(sub.submittedAt).toLocaleString()}</p>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge ${sub.grading?.status === "Reviewed" ? "badge-completed" : "badge-in-progress"}">${sub.grading?.status || "Pending Review"}</span>
+          </div>
+        </div>
+      `;
+
+      renderTutorMcTab(sub);
+      renderTutorStTab(sub);
+      renderTutorPtTab(sub);
+      renderTutorSummaryTab(sub);
+
+      goToView("tutor-review");
+    }
+
+    function switchTutorTab(tabId, btnEl) {
+      document.querySelectorAll(".tutor-tab").forEach(t => t.classList.add("hidden"));
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+    }
+
+    function renderTutorMcTab(sub) {
+      let autoCorrect = 0;
+      const rows = MC_QUESTIONS.map((q, idx) => {
+        const chosenId = sub.mcAnswers?.[q.id] || null;
+        const chosenObj = q.options.find(o => o.id === chosenId);
+        const correctObj = q.options.find(o => o.id === q.correct);
+        const isCorrect = chosenId === q.correct;
+        if (isCorrect) autoCorrect++;
+
+        return `
+          <div style="padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:${isCorrect ? '#F0FDF4' : '#FEF2F2'};">
+            <div style="display:flex;justify-content:space-between;gap:10px;">
+              <strong>${idx + 1}. ${escapeHtml(q.en)}</strong>
+              <span style="font-weight:800;">${isCorrect ? "✅ Correct (1 pt)" : "❌ Incorrect (0 pt)"}</span>
+            </div>
+            <div style="font-size:0.88rem;font-style:italic;color:var(--muted);">${escapeHtml(q.idn)}</div>
+            <div style="margin-top:8px;font-size:0.9rem;">
+              Student Answer: <strong>${chosenObj ? escapeHtml(chosenObj.text) : "(Tidak dijawab)"}</strong> ·
+              Answer Key: <strong>${escapeHtml(correctObj.text)}</strong>
+            </div>
+            ${q.note ? `<div class="alert-note" style="margin-top:8px;">${q.note}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      const currentMcScore = typeof sub.grading?.mcScore === "number" ? sub.grading.mcScore : autoCorrect;
+      document.getElementById("tab-mc").innerHTML = `
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;background:#F8FAFC;padding:14px;border-radius:12px;">
+          <label style="font-weight:700;">Adjusted Multiple Choice Score (0–30):</label>
+          <input id="gradeMcScore" type="number" min="0" max="30" class="input" style="max-width:110px;" value="${currentMcScore}" />
+          <span style="font-size:0.85rem;color:var(--muted);">(Auto-detected: ${autoCorrect} / 30)</span>
+        </div>
+        ${rows}
+      `;
+    }
+
+    function renderTutorStTab(sub) {
+      const blocks = SENTENCE_QUESTIONS.map((q, idx) => {
+        const ans = sub.stAnswers?.[q.id] || "";
+        const sc = sub.grading?.stScores?.[q.id] ?? "";
+        const fb = sub.grading?.stFeedback?.[q.id] || "";
+        return `
+          <div style="padding:16px;border:1px solid var(--border);border-radius:14px;margin-bottom:14px;">
+            <strong>${idx + 1}. ${escapeHtml(q.text)}</strong>
+            <div style="margin:8px 0;padding:12px;background:#F8FAFC;border-radius:10px;font-family:inherit;">
+              <strong>Student Answer:</strong> ${ans ? escapeHtml(ans) : "<em style='color:var(--muted);'>(Kosong)</em>"}
+            </div>
+            <div style="display:grid;grid-template-columns:140px 1fr;gap:12px;align-items:center;">
+              <div>
+                <label style="font-size:0.8rem;font-weight:700;">Score (0–4):</label>
+                <input type="number" min="0" max="4" step="0.5" class="input st-score-input" data-qid="${q.id}" value="${sc}" />
+              </div>
+              <div>
+                <label style="font-size:0.8rem;font-weight:700;">Tutor Feedback / Correction:</label>
+                <input type="text" class="input st-fb-input" data-qid="${q.id}" placeholder="Catatan perbaikan grammar/kosakata..." value="${escapeHtml(fb)}" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("tab-st").innerHTML = blocks;
+    }
+
+    function renderTutorPtTab(sub) {
+      const ptScore = sub.grading?.ptScore ?? "";
+      const ptFb = sub.grading?.ptFeedback || "";
+      document.getElementById("tab-pt").innerHTML = `
+        <div class="split-grid" style="margin-bottom:18px;">
+          <div style="background:#F8FAFC;padding:16px;border-radius:12px;border:1px solid var(--border);">
+            <strong>Source Paragraph (Indonesian · 70 words):</strong>
+            <p style="margin-top:8px;">${PARAGRAPH_SOURCE}</p>
+          </div>
+          <div style="background:#F8FAFC;padding:16px;border-radius:12px;border:1px solid var(--border);">
+            <strong>Student Translation:</strong>
+            <p style="margin-top:8px;white-space:pre-line;">${sub.ptAnswer ? escapeHtml(sub.ptAnswer) : "<em style='color:var(--muted);'>(Tidak dijawab)</em>"}</p>
+          </div>
+        </div>
+        <div class="form-group" style="max-width:240px;">
+          <label for="gradePtScore">Paragraph Score (0–30):</label>
+          <input id="gradePtScore" type="number" min="0" max="30" step="0.5" class="input" value="${ptScore}" />
+          <small style="color:var(--muted);">Rubrik: Grammar 15 · Vocab 5 · Structure 4 · Meaning 4 · Mechanics 2</small>
+        </div>
+        <div class="form-group">
+          <label for="gradePtFeedback">Paragraph Detailed Feedback & Corrected Version:</label>
+          <textarea id="gradePtFeedback" class="textarea" placeholder="Tuliskan koreksi dan masukan untuk paragraf siswa...">${escapeHtml(ptFb)}</textarea>
+        </div>
+      `;
+    }
+
+    function renderTutorSummaryTab(sub) {
+      const sc = computeScores(sub);
+      document.getElementById("tab-summary").innerHTML = `
+        <div class="stats-grid">
+          <div class="stat-box"><strong>${sc.mc} / 30</strong><span>Part I Score</span></div>
+          <div class="stat-box"><strong>${sc.stTotal} / 40</strong><span>Part II Score</span></div>
+          <div class="stat-box"><strong>${sc.pt ?? 0} / 30</strong><span>Part III Score</span></div>
+          <div class="stat-box"><strong>${sc.finalScore} / 100</strong><span>Total Score</span></div>
+        </div>
+        <div class="form-group">
+          <label for="gradeGeneralFeedback">General Tutor Feedback (Keseluruhan):</label>
+          <textarea id="gradeGeneralFeedback" class="textarea" placeholder="Tulis evaluasi umum, kekuatan siswa, dan materi yang perlu dilatih lagi...">${escapeHtml(sub.grading?.generalFeedback || "")}</textarea>
+        </div>
+      `;
+    }
+
+    function saveTutorAssessment() {
+      const list = getAllSubmissions();
+      const idx = list.findIndex(s => s.submissionId === currentReviewSubId);
+      if (idx < 0) return;
+
+      const sub = list[idx];
+      const mcScore = Math.min(30, Math.max(0, Number(document.getElementById("gradeMcScore").value) || 0));
+
+      const stScores = {};
+      document.querySelectorAll(".st-score-input").forEach(inp => {
+        if (inp.value !== "") {
+          stScores[inp.dataset.qid] = Math.min(4, Math.max(0, Number(inp.value)));
+        }
+      });
+
+      const stFeedback = {};
+      document.querySelectorAll(".st-fb-input").forEach(inp => {
+        stFeedback[inp.dataset.qid] = inp.value;
+      });
+
+      const ptVal = document.getElementById("gradePtScore").value;
+      const ptScore = ptVal === "" ? null : Math.min(30, Math.max(0, Number(ptVal)));
+      const ptFeedback = document.getElementById("gradePtFeedback").value;
+      const generalFeedback = document.getElementById("gradeGeneralFeedback").value;
+
+      sub.grading = {
+        status: "Reviewed",
+        mcScore,
+        stScores,
+        stFeedback,
+        ptScore,
+        ptFeedback,
+        generalFeedback,
+        reviewedAt: new Date().toISOString()
+      };
+
+      list[idx] = sub;
+      saveAllSubmissions(list);
+      renderTutorSummaryTab(sub);
+      alert("Penilaian dan feedback tutor berhasil disimpan!");
+    }
+
+    function exportTutorCsv() {
+      const list = getAllSubmissions();
+      if (list.length === 0) {
+        alert("Belum ada data untuk diekspor.");
+        return;
+      }
+      const headers = ["Submission ID", "Student Name", "Class", "Code", "Submitted At", "MC Score", "Sentence Score", "Paragraph Score", "Final Score", "Status", "General Feedback"];
+      const rows = list.map(s => {
+        const sc = computeScores(s);
+        return [
+          s.submissionId, s.studentName, s.studentClass, s.studentCode, s.submittedAt,
+          sc.mc, sc.stTotal, sc.pt ?? "", sc.finalScore, s.grading?.status || "Pending Review",
+          (s.grading?.generalFeedback || "").replace(/\n/g, " ")
+        ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(",");
+      });
+
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `JagoInggris_Grades_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* =========================================================================
+       RESTORE SESI JIKA HALAMAN DI-REFRESH SAAT UJIAN BERLANGSUNG
+       ========================================================================= */
+    window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_ACTIVE_KEY));
+        if (saved && !saved.submitted) {
+          attempt = saved;
+          document.getElementById("topbarStudentName").textContent = `${attempt.studentName} (${attempt.studentClass})`;
+          startTimerLoop();
+          goToView("dashboard");
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
